@@ -1,3 +1,29 @@
-# d1,lambda1,error1,lambda2,error2,lambda3,error3,mean_trace,trace_difference,first_half_lambda1,first_half_lambda2,first_half_lambda3,second_half_lambda1,second_half_lambda2,second_half_lambda3,drift_lambda1,drift_lambda2,drift_lambda3,stationary_lambda1,stationary_lambda2,stationary_lambda3
+# Hastings-Powell isolated-system Lyapunov summary
+# Isolated autonomous Hastings-Powell system. dx/dt=x*(1-x-a1*y/(1+b1*x)), dy/dt=y*(a1*x/(1+b1*x)-a2*z/(1+b2*y)-d1), dz/dt=z*(a2*y/(1+b2*y)-d2).
+# a1=5.0, a2=0.1, b1=3.0, b2=2.0, d2=0.01
+# d1 values = 0.4000, 0.3800, 0.3770, 0.3530
+# Each row uses the single initial state [1.0, 1.0, 1.0].
+# The four Lyapunov runs are independent of the stored full trajectories.
+# State and tangent integration = fixed-step RK4 with Gram-Schmidt.
+# dt=0.01, transient_time=20000.0, alignment_time=5000.0
+# average_time=200000.0, renormalization_time=1.0
+# block_time=2500.0, number_of_blocks=80
+# lambda1,lambda2,lambda3 = means of non-overlapping Lyapunov blocks.
+# error1,error2,error3 = maximum approximate 95 percent Student-t interval
+# half-width from raw blocks grouped in sets of 1, 2, and 4, not standard errors.
+# These estimates can be conservative, especially for lambda2.
+# first_half and second_half = means of the first and last 40 raw blocks.
+# drift = absolute difference between the half-means.
+# stationary = 1 when a two-sided Welch test does not reject equal half-means
+# at the 5 percent level, and 0 otherwise. It is not proof of stationarity.
+# mean_trace = sampled temporal mean trace(J) after RK4 steps.
+# trace_difference = signed sum(lambda1,lambda2,lambda3) minus mean_trace.
+# The 16-initial-condition means and Kaplan-Yorke dimensions are in
+# hp_lyapunov_ensemble_comparison.csv, not in this single-trajectory summary.
+# The d1=0.3800 point is historical, and the two new values are candidates.
+# core_module=src/hp_core.py, sha256=dd10e8599c0e32d9f7eef4eacb5c7308ba3b8c2901afa0e58c65ef5a56d09125
+# columns: d1,lambda1,error1,lambda2,error2,lambda3,error3,mean_trace,trace_difference,first_half_lambda1,first_half_lambda2,first_half_lambda3,second_half_lambda1,second_half_lambda2,second_half_lambda3,drift_lambda1,drift_lambda2,drift_lambda3,stationary_lambda1,stationary_lambda2,stationary_lambda3
 4.0000000000000002e-01,7.0393477134109766e-03,2.5589826181702646e-04,-7.4197513632001644e-06,1.9417505034795962e-04,-4.6409498959019568e-01,7.4408729594463820e-04,-4.5706307174219712e-01,1.0114049209253295e-08,7.1371974490766123e-03,6.9706742287931258e-07,-4.6405274627200638e-01,6.9414979777454354e-03,-1.5536570149279421e-05,-4.6413723290840403e-01,1.9569947133117691e-04,1.6233637572158733e-05,8.4486636397651527e-05,1.0000000000000000e+00,1.0000000000000000e+00,1.0000000000000000e+00
 3.8000000000000000e-01,1.0388043268544618e-02,2.2802878441208714e-04,-1.7360934922856895e-07,1.5669630299253672e-04,-4.6557454673399518e-01,8.3536497615384559e-04,-4.5518667480730696e-01,-2.2674928046306775e-09,1.0420733384410024e-02,1.1860446520118426e-05,-4.6540599163653712e-01,1.0355353152679086e-02,-1.2207665218575325e-05,-4.6574310183144563e-01,6.5380231730938557e-05,2.4068111738693751e-05,3.3711019490850758e-04,1.0000000000000000e+00,1.0000000000000000e+00,1.0000000000000000e+00
+3.7700000000000000e-01,1.0431165882478456e-02,3.5726178416764140e-04,6.5780615446657916e-06,1.5687034613107121e-04,-4.6348762517952391e-01,9.6981338937254108e-04,-4.5304986682463566e-01,-1.4410865112335358e-08,1.0374302082085084e-02,-3.0746228116675280e-06,-4.6292946941557223e-01,1.0488029682871795e-02,1.6230745900998958e-05,-4.6404578094347199e-01,1.1372760078671128e-04,1.9305368712666487e-05,1.1163115278997604e-03,1.0000000000000000e+00,1.0000000000000000e+00,1.0000000000000000e+00
+3.5299999999999998e-01,1.2768319224972723e-02,2.7603884629906440e-04,1.4071464724881380e-06,1.8469786252991552e-04,-4.5912569363873917e-01,1.1642170102709329e-03,-4.4635596639736175e-01,-8.6993223735731817e-10,1.2824657970985521e-02,-8.7432588832256621e-06,-4.5919993724091795e-01,1.2711980478960050e-02,1.1557551828201730e-05,-4.5905145003654174e-01,1.1267749202547098e-04,2.0300810711427392e-05,1.4848720437621310e-04,1.0000000000000000e+00,1.0000000000000000e+00,1.0000000000000000e+00
