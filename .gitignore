@@ -216,3 +216,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Full numerical trajectories distributed via GitHub Releases
+/02_diffusive_msf/data/*_full_trajectory.npy
