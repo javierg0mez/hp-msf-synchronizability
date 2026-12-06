@@ -211,7 +211,7 @@ Temporal convergence is examined through running Lyapunov estimates, the evoluti
 
 The sum of the Lyapunov exponents is also compared with the temporal mean of the trace of the Jacobian:
 
-```math
+```
 \sum_{i=1}^{3}\lambda_i
 =
 \left\langle
