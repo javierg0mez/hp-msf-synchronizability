@@ -1,0 +1,41 @@
+# Hastings-Powell: six diffusive MSF thresholds, d1=0.40
+# Model parameters (a1, a2, b1, b2, d1, d2): 5, 0.10000000000000001, 3, 2, 0.40000000000000002, 0.01
+# Cases: y_1, z_1, xy_1, xz_1 (lower), xz_2 (upper), yz_1
+# Effective coupling: r=sigma*gamma_k, with gamma_k a Laplacian eigenvalue
+# Initial grid: r=0 and 61 logarithmic points in [1e-4, 1e2]
+# Integration: integrating-factor RK4, shared HP RK4 stages, QR
+# Main integration step dt=0.01
+# Threshold-refinement step dt=0.0050000000000000001
+# Transient=20000, alignment=5000, averaging=100000
+# QR interval=0.1, block duration=250, blocks=400
+# Initial conditions: 5 trajectories per threshold, paired across cases
+# IC 00=(1,1,1), IC 01-04 from np.random.default_rng(20261108).uniform
+# Sampling bounds: x=[0.05,1], y=[0.01,0.5], z=[0.5,15]
+# Thresholds: local interpolation of MSF sign-changing brackets
+# Stopping criterion: bracket width <= max(endpoint 95% half-widths) / local slope
+# MSF block half-widths: maximum of approximate 95% Student-t intervals
+# formed by consecutive groups of 1, 2 and 4 blocks
+# Threshold uncertainties: 95% Student-t half-width across 5 trajectory roots
+# Normalization: alpha = r / mean(lambda1) of 16 isolated trajectories
+# Isolated mean lambda1=0.0068775238204032384, 95% half-width=5.3873910150383686e-05
+# Isolated input: 01_isolated_hp/01_chaos_characterization/data/hp_d1_040_checks.csv
+# Isolated input SHA-256: 814c1da71a9dcae9afb37dd82a388cb2cdfb8da7d3ffd3fba7d5d5273ef7d2c0
+# Normalized uncertainty: first-order delta method, Welch-Satterthwaite effective degrees of freedom
+# Cross-study covariance is neglected; reported intervals are approximate
+# hp_core SHA-256: dd10e8599c0e32d9f7eef4eacb5c7308ba3b8c2901afa0e58c65ef5a56d09125
+# msf_diffusive SHA-256: 88e688157ab69faafbdf54e9cbcfedccd87320b119613844b7028c4795d6281e
+# Both r_original and r_refined use dt=0.005
+# r_original: 5-trajectory mean from initial half-step coupling values
+# r_refined: 5-trajectory mean after adaptive local refinement
+# r_halfwidth_95: approximate 95% Student-t half-width of refined roots
+# alpha: r_refined / isolated mean lambda1
+# alpha_halfwidth_95: approximate 95% half-width of alpha
+# maximum_bracket_ratio: largest width/target ratio over 5 trajectories
+# maximum_bracket_ratio <= 1 means the resolution criterion was met
+case,r_original,r_refined,r_halfwidth_95,alpha,alpha_halfwidth_95,maximum_bracket_ratio
+y_1,0.021236501507418258,0.021249954423489658,0.0004568048864407273,3.0897682041388763,0.06499485251709218,0.8699939293845117
+z_1,0.010591208991740073,0.010591943467153404,0.0002710312735030612,1.5400809570053056,0.0385452661155633,0.890250337217769
+xy_1,0.01873935671673526,0.01873935671673526,0.0005311825972102738,2.7247243638970846,0.07563661217958616,0.8411757242820153
+xz_1,0.007880727807838002,0.007861914520889173,0.00037226884624557853,1.1431315581293353,0.0535371286935202,0.850817009015467
+xz_2,0.13582747413492757,0.13582747413492757,0.00038608382555270525,19.749473456125934,0.15894061583026944,0.6783119484288362
+yz_1,0.007437296298785633,0.007437351937509035,0.0001362925246854349,1.081399662396658,0.01949861673276205,0.5755776847854032
