@@ -1,34 +1,33 @@
-# Time-step convergence check at d1 = 0.38
-# 
-# Parameters:
+# Hastings-Powell time-step convergence, d1 = 0.3800
+# Model = autonomous Hastings-Powell system
 # a1 = 5.0
 # a2 = 0.1
 # b1 = 3.0
 # b2 = 2.0
-# d1 = 0.38
+# d1 = 0.3800
 # d2 = 0.01
 # 
-# Initial condition:
-# [1.0, 1.0, 1.0]
+# RK4 and tangent flow with Gram-Schmidt, IC 00 = (1,1,1).
+# Independent integrations from the same original state.
+# T_trans = 20000.0, T_align = 5000.0
+# T_avg = 200000.0, renormalization_time = 1.0
+# block_time = 2500.0, blocks = 80
+# main_dt = 0.01, half_dt = 0.005
 # 
-# Integration:
-# transient_time = 20000
-# alignment_time = 5000
-# average_time = 200000
-# renormalization_time = 1
-# block_time = 2500
+# error1,error2,error3 = largest half-width of approximate two-sided 95% Student-t intervals after grouping Lyapunov blocks in sets of 1, 2 and 4
+# These are confidence-interval half-widths, not standard errors.
+# lambda2 error estimates can be conservative because successive blocks may be anticorrelated.
+# first_half and second_half = ungrouped means of the first and last 40 blocks
+# drift = absolute difference between the two half-means
+# stationary = 1 when a two-sided Welch comparison does not reject equal half-means at the 5% level
+# stationary = 0 otherwise. This flag does not prove stationarity.
 # 
-# main_dt = 0.01
-# half_dt = 0.005
-# 
+# absolute_difference = |lambda_dt_0.01-lambda_dt_0.005|.
+# combined_error = sum of the two reported 95% half-widths.
+# consistent = 1 when absolute_difference <= combined_error.
+# This is a numerical compatibility diagnostic, not a formal paired test.
 # main_trace_difference = 2.2999117055277907e-09
 # half_trace_difference = 3.7904634986318797e-09
-# 
-# Stationarity criterion:
-# drift <= reported error
-# 
-# Time-step consistency criterion:
-# absolute difference <= error_dt_0.01 + error_dt_0.005
 # 
 # columns:
 # exponent,

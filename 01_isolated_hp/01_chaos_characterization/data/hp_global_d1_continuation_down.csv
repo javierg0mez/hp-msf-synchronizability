@@ -1,15 +1,38 @@
-# Downward continuation of the Hastings-Powell d1 scan
-# computed from d1 = 0.5000 to 0.3500
-# d1 step = 0.0005
+# Downward continuation: sampled z maxima and final states
 # 
+# Hastings-Powell isolated system
+# Integrator: fixed-step RK4 for the isolated orbit.
+# Parameter order in src.hp_core: [a1, a2, b1, b2, d1, d2].
+# a1 = 5.0
+# a2 = 0.1
+# b1 = 3.0
+# b2 = 2.0
+# d2 = 0.01
 # dt = 0.01
-# transient_time = 20000
-# record_time = 20000
+# transient_time_per_d1 = 20000.0
+# record_time_per_d1 = 20000.0
+# max_peaks = 500
+# The time evolved at each parameter is transient_time + record_time + dt,
+# because the peak detector advances one step before recording.
+# Local maxima satisfy z_previous < z_current >= z_next, without
+# interpolation. At most the last max_peaks are stored in chronological
+# order at each parameter value.
+# distinct_maxima counts retained maxima rounded to three decimal
+# places (precision 0.001). It is not a definitive attractor test.
 # 
-# Each d1 starts from the final state of the previous d1.
-# Rows are stored in increasing d1 order for comparison.
+# d1_start = 0.5000
+# d1_end = 0.3500
+# d1_step = -0.0005
+# number_of_d1_values = 301
+# first_initial_state_xyz = [0.7373400392325657, 0.16225243551831703, 8.856967024077468]
+# The first downward run at d1 = 0.5000 starts from the final
+# state of the upward maxima integration at this same parameter.
+# Subsequent runs use the terminal state of the preceding downward run.
+# The calculation goes from high to low d1, but these rows are stored
+# in increasing d1 order after sorting.
+# final_x,final_y,final_z: terminal state of each downward run.
 # 
-# columns:
+# columns (in stored order):
 # d1,distinct_maxima,final_x,final_y,final_z
 # 
 3.499999999999999778e-01,4.470000000000000000e+02,7.667071170390969970e-01,1.737643446687418824e-01,9.701614744523670453e+00

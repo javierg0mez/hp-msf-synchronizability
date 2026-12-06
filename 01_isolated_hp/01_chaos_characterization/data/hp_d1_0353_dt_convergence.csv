@@ -1,0 +1,42 @@
+# Hastings-Powell time-step convergence, d1 = 0.3530
+# Model = autonomous Hastings-Powell system
+# a1 = 5.0
+# a2 = 0.1
+# b1 = 3.0
+# b2 = 2.0
+# d1 = 0.3530
+# d2 = 0.01
+# 
+# Original IC 00 = [1.0, 1.0, 1.0]
+# Starting state = [0.7768564058320832, 0.16248960484855657, 9.855111611790376]
+# Source = final state of IC 00, data/hp_d1_0353_wide_screen.csv
+# RK4 source screening: dt=0.01, T_trans=20000.0,
+# T_record=20000.0, max_peaks=500
+# source_time=40000.01, including extra source sampling step
+# Additional Lyapunov integration: RK4 + tangent flow + Gram-Schmidt
+# extra_transient=0, T_align=5000.0, T_avg=200000.0
+# renormalization_time=1.0, block_time=2500.0
+# blocks_per_IC=80, main_dt=0.01, half_dt=0.005
+# Both integrations start from the same saved source state.
+# error1,error2,error3 = largest half-width of approximate two-sided 95% Student-t intervals after grouping Lyapunov blocks in sets of 1, 2 and 4
+# These are confidence-interval half-widths, not standard errors.
+# lambda2 error estimates can be conservative because successive blocks may be anticorrelated.
+# first_half and second_half = ungrouped means of the first and last 40 blocks
+# drift = absolute difference between the two half-means
+# stationary = 1 when a two-sided Welch comparison does not reject equal half-means at the 5% level
+# stationary = 0 otherwise. This flag does not prove stationarity.
+# 
+# absolute_difference = |lambda_main-lambda_half|.
+# combined_error = error_main + error_half, both 95% half-widths.
+# consistent = 1 when absolute_difference <= combined_error.
+# This is a numerical compatibility diagnostic, not a formal paired test.
+# half_step_stationarity = [1, 1, 1]
+# half_step_trace_residual = -9.4863195077010687e-10 (signed)
+# 
+# columns:
+# exponent,lambda_main,error_main,lambda_half,error_half,
+# absolute_difference,combined_error,consistent
+# 
+1.0000000000000000e+00,1.2785460228373097e-02,2.7951924663216808e-04,1.2754689784167888e-02,2.8443813320695705e-04,3.0770444205208483e-05,5.6395737983912513e-04,1.0000000000000000e+00
+2.0000000000000000e+00,-9.8121169810662525e-06,1.8335923426142478e-04,-1.7701824816914475e-06,1.6137781440500368e-04,8.0419344993748044e-06,3.4473704866642843e-04,1.0000000000000000e+00
+3.0000000000000000e+00,-4.5936904393734845e-01,1.2372846810398551e-03,-4.5959190630777869e-01,1.2984775548534012e-03,2.2286237043023238e-04,2.5357622358932563e-03,1.0000000000000000e+00

@@ -1,13 +1,33 @@
-# Successive maxima of z for the global d1 scan
-# d1 range = 0.3500 to 0.5000
-# d1 step = 0.0005
+# Hastings-Powell isolated system: global bifurcation maxima of z
 # 
+# Integrator: fixed-step RK4 for the isolated orbit.
+# Parameter order in src.hp_core: [a1, a2, b1, b2, d1, d2].
+# a1 = 5.0
+# a2 = 0.1
+# b1 = 3.0
+# b2 = 2.0
+# d2 = 0.01
+# d1_start = 0.3500
+# d1_end = 0.5000
+# d1_step = 0.0005
+# number_of_d1_values = 301
+# 
+# Each d1 is integrated independently from the same initial state.
+# initial_state_xyz = [1.0, 1.0, 1.0]
 # dt = 0.01
-# transient_time = 20000
-# record_time = 20000
-# initial_state = [1.0, 1.0, 1.0]
+# transient_time = 20000.0
+# record_time = 20000.0
+# max_peaks = 500
+# The maxima integration is separate from the Lyapunov integration.
+# Local maxima are sampled without interpolation and satisfy
+# z_previous < z_current >= z_next.
+# The last max_peaks peaks are retained, in chronological order.
+# The number of peaks can be smaller than max_peaks.
+# To calculate distinct maxima in the global summary table, round the
+# retained values to three decimal places (precision 0.001).
 # 
-# columns: d1,z_max
+# columns (in stored order):
+# d1,z_max
 # 
 3.499999999999999778e-01,9.140553636734273013e+00
 3.499999999999999778e-01,9.715474847071227771e+00

@@ -1,12 +1,36 @@
-# Successive maxima of z for the upward d1 continuation
-# computed from d1 = 0.3500 to 0.5000
-# d1 step = 0.0005
+# Upward continuation: successive sampled maxima of z
 # 
+# Hastings-Powell isolated system
+# Integrator: fixed-step RK4 for the isolated orbit.
+# Parameter order in src.hp_core: [a1, a2, b1, b2, d1, d2].
+# a1 = 5.0
+# a2 = 0.1
+# b1 = 3.0
+# b2 = 2.0
+# d2 = 0.01
 # dt = 0.01
-# transient_time = 20000
-# record_time = 20000
+# transient_time_per_d1 = 20000.0
+# record_time_per_d1 = 20000.0
+# max_peaks = 500
+# The time evolved at each parameter is transient_time + record_time + dt,
+# because the peak detector advances one step before recording.
+# Local maxima satisfy z_previous < z_current >= z_next, without
+# interpolation. At most the last max_peaks are stored in chronological
+# order at each parameter value.
+# distinct_maxima counts retained maxima rounded to three decimal
+# places (precision 0.001). It is not a definitive attractor test.
 # 
-# columns: d1,z_max
+# d1_start = 0.3500
+# d1_end = 0.5000
+# d1_step = 0.0005
+# number_of_d1_values = 301
+# first_initial_state_xyz = [1.0, 1.0, 1.0]
+# Each next parameter uses the preceding run's terminal state.
+# Rows are grouped by increasing d1. Maxima within a parameter remain
+# in chronological order. There may be fewer than max_peaks peaks.
+# 
+# columns (in stored order):
+# d1,z_max
 # 
 3.499999999999999778e-01,9.140553636734273013e+00
 3.499999999999999778e-01,9.715474847071227771e+00
