@@ -1,0 +1,6 @@
+# Numerical environment: Python 3.14.4
+numpy==2.5.3
+scipy==1.18.1
+numba==0.67.0
+matplotlib==3.11.2
+Pillow==12.3.0
