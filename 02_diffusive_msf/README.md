@@ -558,8 +558,106 @@ This reduction supports the interpretation that the residuals are associated wit
 
 ### Temporal convergence
 
-The finite-time estimates are examined through temporal block statistics and comparisons between the first and second halves of the averaging interval.
+The finite-time estimates are examined through temporal block statistics and comparisons between the first and second halves of the averaging interval. The stationarity diagnostic uses the estimated uncertainty of the difference between the two half-means, rather than the uncertainty of the mean over the complete interval.
 
-The main audit identifies 18 temporal stationarity flags among the 434 variational systems. None of these flags changes the inferred MSF sign at the corresponding coupling value.
+The main audit identifies 18 temporal stationarity flags among the 434 variational systems. The largest ratio between the absolute difference of the two half-means and its estimated 95% threshold is approximately 1.30. In every flagged case, the magnitude of the estimated MSF exceeds its approximate 95% confidence half-width by a factor greater than 7.5.
 
-Three grid points have approximate block-based uncertainty
+Three grid points have approximate block-based confidence intervals that include zero, one each for $xy$, $xz$, and $yz$. All three are located near zero crossings and are examined further in the local threshold calculations.
+
+The stationarity diagnostics support the reported signs at the flagged grid points, but do not establish convergence in the infinite-time limit.
+
+### Threshold resolution and time-step dependence
+
+The six numerical thresholds are estimated by local linear interpolation between neighboring coupling values $r_-$ and $r_+$ with opposite MSF signs:
+
+```math
+\widehat{r}_c
+=
+r_-
+-
+\Lambda_m(r_-)
+\frac{r_+-r_-}{\Lambda_m(r_+)-\Lambda_m(r_-)}.
+```
+
+Writing $\Delta r=r_+-r_-$, the refinement criterion is
+
+```math
+\Delta r
+\leq
+\frac{
+\max\left(\delta\Lambda_m(r_-),\delta\Lambda_m(r_+)\right)
+}{
+\left|
+\frac{\Lambda_m(r_+)-\Lambda_m(r_-)}{\Delta r}
+\right|
+},
+```
+
+where $\delta\Lambda_m$ denotes the approximate temporal 95% confidence half-width. This criterion is satisfied for all six thresholds and all five initial conditions. The largest ratio between the bracket width and the uncertainty-based target is approximately 0.890.
+
+Comparisons between $\Delta t=0.01$ and $\Delta t=0.005$ give mean threshold shifts whose approximate paired 95% confidence intervals include zero for all six crossings. The largest absolute mean shifts are approximately $3.19\times10^{-4}$ for $y$ and $2.84\times10^{-4}$ for the upper $xz$ threshold.
+
+These comparisons assess the sensitivity of the threshold estimates to the integration step. They do not rule out residual discretization errors.
+
+### Averaging-time dependence
+
+Two selected threshold calculations are repeated with $T_{\mathrm{avg}}=200000$ to examine their sensitivity to the averaging interval.
+
+| Threshold | Initial condition | $T_{\mathrm{avg}}=100000$ | $T_{\mathrm{avg}}=200000$ | Stationarity ratio for the longer run |
+|---|---|---:|---:|---:|
+| $xz$ (lower) | IC 01 | 0.008033528 | 0.007919009 | 0.418 |
+| $z$ | IC 04 | 0.010598857 | 0.010818323 | 0.399 |
+
+Both stationarity ratios are below one, the value used to flag differences between temporal halves.
+
+The threshold uncertainties reported in Section 5 describe the finite-time variability among the five sampled trajectories. They do not explicitly include systematic errors associated with the integration step or the local interpolation. The time-step and averaging-time comparisons provide separate numerical checks of these effects.
+
+The detailed threshold comparisons are available in [`threshold_comparison.csv`](data/threshold_checks/threshold_comparison.csv) and [`threshold_comparison.npz`](data/threshold_checks/threshold_comparison.npz).
+
+Independent tests of the shared numerical routines are contained in [`test_suite.ipynb`](../test_suite.ipynb). The analytical identities and numerical comparisons support the reported MSFs and threshold estimates within the numerical settings examined.
+
+---
+
+## 8. Numerical data and figures
+
+The numerical outputs are stored in [`data/`](data/), with additional threshold diagnostics in [`data/threshold_checks/`](data/threshold_checks/).
+
+| File or file pattern | Contents |
+|---|---|
+| `hp_diffusive_msf_configuration.json` | Physical parameters, numerical settings, migration configurations, and provenance |
+| `hp_diffusive_msf_<migration>_d1_040.npz` | Main MSF calculations for the seven migration configurations |
+| `hp_diffusive_msf_high_r_dt_check_d1_040.npz` | Reduced-step checks at large coupling |
+| `hp_diffusive_msf_threshold_anchors_ic*_d1_040.npz` | Initial coupling samples used in threshold calculations |
+| `hp_diffusive_msf_threshold_points_ic*_d1_040.npz` | Additional coupling samples near the zero crossings |
+| `hp_diffusive_msf_xz_local_ic*_d1_040.npz` | Local calculations for the bounded $xz$ stability window |
+| `hp_diffusive_msf_xz_dt005_ic*_d1_040.npz` | Refined $xz$ calculations at $\Delta t=0.005$ |
+| `hp_diffusive_msf_other_dt005_ic*_d1_040.npz` | Refined calculations for $y$, $z$, $xy$, and $yz$ at $\Delta t=0.005$ |
+| `hp_diffusive_msf_threshold_summary_d1_040.csv` | Final numerical and normalized threshold estimates |
+| `hp_diffusive_msf_threshold_summary_d1_040.npz` | Detailed threshold estimates and associated numerical diagnostics |
+| `hp_diffusive_msf_strong_coupling_d1_040.npz` | Conditional Lyapunov exponents and strong-coupling estimates |
+| `threshold_checks/threshold_comparison.csv` and `.npz` | Comparisons and validation of the refined thresholds |
+
+In the main MSF file pattern, `<migration>` denotes one of `x`, `y`, `z`, `xy`, `xz`, `yz`, or `xyz`. The initial-condition index in the threshold files ranges from `00` to `04`.
+
+The `threshold_checks/` directory also contains supplementary outputs from earlier refinement and extended-averaging calculations. The current notebook uses the consolidated datasets for its final threshold calculations.
+
+The figures are available in PNG and PDF formats in [`figures/`](figures/):
+
+| Figure | PNG | PDF |
+|---|---|---|
+| Seven diffusive MSFs | [PNG](figures/hp_diffusive_msf_seven_d1_040.png) | [PDF](figures/hp_diffusive_msf_seven_d1_040.pdf) |
+| Stability thresholds | [PNG](figures/hp_diffusive_msf_thresholds_d1_040.png) | [PDF](figures/hp_diffusive_msf_thresholds_d1_040.pdf) |
+
+---
+
+## 9. Execution and reproducibility
+
+The notebook [`hp_diffusive_msf.ipynb`](hp_diffusive_msf.ipynb) should be executed from the `02_diffusive_msf/` directory, using the Python environment described in the [main README](../README.md) and [`requirements.txt`](../requirements.txt).
+
+The normalization of the thresholds uses the 16 isolated-system Lyapunov spectra stored in [`hp_d1_040_checks.csv`](../01_isolated_hp/01_chaos_characterization/data/hp_d1_040_checks.csv). This file is generated during the [working-point analysis](../01_isolated_hp/01_chaos_characterization/hp_working_points_checks.ipynb) and is already included in the repository.
+
+The complete isolated-system NPY trajectories are not required for the diffusive MSF calculations. The reference HP trajectory and the corresponding variational equations are integrated together within each numerical batch.
+
+The exported data and figures permit examination of the existing results without repeating the long integrations. Executing cells that generate numerical outputs may overwrite the corresponding files.
+
+The seven diffusive MSFs at $d_1=0.40$ provide the reference results for the subsequent analysis of nonlinear pairwise couplings and higher-order interactions.
