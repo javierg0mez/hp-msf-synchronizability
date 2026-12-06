@@ -92,6 +92,8 @@ The current calculations correspond to $d_1=0.40$ and include the seven diffusiv
 
 The corresponding notebook, numerical data, and figures are stored in [`02_diffusive_msf/`](02_diffusive_msf/).
 
+Further details are provided in the [diffusive MSF documentation](02_diffusive_msf/README.md).
+
 ---
 
 ## Repository structure
@@ -116,6 +118,7 @@ hp-msf-synchronizability/
 │       └── figures/
 │
 ├── 02_diffusive_msf/
+│   ├── README.md
 │   ├── hp_diffusive_msf.ipynb
 │   ├── data/
 │   │   └── threshold_checks/
