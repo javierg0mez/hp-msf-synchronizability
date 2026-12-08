@@ -1,6 +1,6 @@
-# Isolated Hastings–Powell system
+# Isolated Hastings-Powell system
 
-This directory contains the numerical analysis of the isolated Hastings–Powell (HP) system. The purpose of this stage is to characterize its chaotic dynamics and establish suitable working points for the subsequent study of synchronizability.
+This directory contains the numerical analysis of the isolated Hastings-Powell (HP) system. The purpose of this stage is to characterize its chaotic dynamics and establish suitable working points for the subsequent study of synchronizability.
 
 The calculations are organized into two parts: exploration of the parameter space and detailed analysis of the dynamics at the selected parameter values.
 
@@ -113,7 +113,7 @@ The calculations provide numerical evidence for the persistence of chaotic dynam
 
 Additional calculations devoted to parameter regions where the global continuation results require closer examination.
 
-These include the investigation of distinct periodic branches, extended initial-condition screening at conflicting parameter values, long Lyapunov integrations, temporal convergence diagnostics, and Kaplan–Yorke dimension estimates.
+These include the investigation of distinct periodic branches, extended initial-condition screening at conflicting parameter values, long Lyapunov integrations, temporal convergence diagnostics, and Kaplan-Yorke dimension estimates.
 
 The purpose is to distinguish persistent chaotic dynamics from periodic behavior and long transients, and to examine the possible dependence of the asymptotic dynamics on the initial state.
 
@@ -148,12 +148,12 @@ The numerical analysis includes:
 - Uncertainty estimates and temporal convergence diagnostics.
 - Sensitivity to nearby initial conditions.
 - Comparisons between single-trajectory and ensemble Lyapunov estimates.
-- Kaplan–Yorke dimensions.
+- Kaplan-Yorke dimensions.
 - Animations of the population dynamics and their trajectories in phase space.
 
 ### Numerical integration
 
-The state and tangent dynamics are integrated using the fixed-step fourth-order Runge–Kutta method (RK4). The Lyapunov spectrum is calculated using Gram–Schmidt orthonormalization of the tangent vectors.
+The state and tangent dynamics are integrated using the fixed-step fourth-order Runge-Kutta method (RK4). The Lyapunov spectrum is calculated using Gram-Schmidt orthonormalization of the tangent vectors.
 
 The main settings used in the detailed isolated-dynamics calculations are:
 
@@ -168,7 +168,7 @@ The main settings used in the detailed isolated-dynamics calculations are:
 | Lyapunov block length | 2,500 |
 | Number of Lyapunov blocks | 80 |
 
-These settings correspond to the detailed isolated-dynamics calculations. The global and fine parameter scans use their own numerical configurations, documented in the corresponding notebooks and exported data files.
+These settings correspond to the detailed isolated-dynamics calculations. The Lyapunov runs are independent of the stored full numerical trajectories. The global and fine parameter scans use their own numerical configurations, documented in the corresponding notebooks and exported data files.
 
 ### Lyapunov spectrum
 
@@ -203,23 +203,19 @@ The complete numerical results are available in [`hp_lyapunov_summary.csv`](02_i
 
 ### Uncertainty and temporal convergence
 
-The Lyapunov averaging interval is divided into non-overlapping time blocks. Approximate 95% Student-$t$ confidence intervals are calculated using block groupings of 1, 2, and 4.
+The Lyapunov averaging interval is divided into non-overlapping time blocks. Approximate 95% confidence intervals are calculated using Student's t-distribution for blocks grouped in sets of 1, 2, and 4.
 
 For each exponent, the largest half-width obtained from these groupings is retained as a conservative uncertainty estimate. These half-widths are not standard errors.
 
-Temporal convergence is examined through running Lyapunov estimates, the evolution of the individual blocks, and comparisons between the first and second halves of the averaging interval. A two-sided Welch test is used as an additional diagnostic; failure to reject equality of the half-means is not proof of stationarity.
+Temporal convergence is examined through running Lyapunov estimates, the evolution of the individual blocks, and comparisons between the first and second halves of the averaging interval. A two-sided Welch test at the 5% significance level is used as an additional diagnostic. Failure to reject equality of the half-means is not proof of stationarity.
 
-The sum of the Lyapunov exponents is also compared with the temporal mean of the trace of the Jacobian:
+As a numerical consistency check, the sum of the Lyapunov exponents is compared with the temporal mean of the trace of the Jacobian. The corresponding identity is
 
 ```math
-\sum_{i=1}^{3}\lambda_i
-=
-\left\langle
-\operatorname{tr}F(\mathbf{s}(t))
-\right\rangle_t,
+\sum_{i=1}^{3}\lambda_i = \left\langle \mathrm{tr}\,F(\mathbf{s}(t)) \right\rangle_t,
 ```
 
-where $F(\mathbf{s}(t))$ is the Jacobian of the HP system evaluated along the trajectory.
+where $F(\mathbf{s}(t))$ is the Jacobian of the HP system evaluated along the trajectory. The numerical estimates satisfy this identity to within approximately $1.5\times10^{-8}$ for all four trajectories.
 
 ### Comparison between initial-condition ensembles
 
