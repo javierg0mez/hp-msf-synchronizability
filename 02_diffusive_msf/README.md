@@ -112,7 +112,7 @@ Here, $F$ is the Jacobian of the isolated HP system evaluated along the synchron
 For a connected, undirected network, the Laplacian eigenvalues satisfy
 
 ```math
-0=\gamma_1<\gamma_2\leq\cdots\leq\gamma_N.
+0=\gamma_1 \lt \gamma_2\leq\cdots\leq\gamma_N.
 ```
 
 Writing the perturbations in the eigenvector basis of the Laplacian yields $N$ independent variational equations:
@@ -150,8 +150,7 @@ For each migration configuration, the MSF is defined as the largest Lyapunov exp
 The synchronous solution is linearly transversely stable when
 
 ```math
-\Lambda_m(\sigma\gamma_k)<0,
-\qquad k=2,\ldots,N.
+\Lambda_m(\sigma\gamma_k) \lt 0, \qquad k=2,\ldots,N.
 ```
 
 Thus, the negative regions of $\Lambda_m(r)$ determine the admissible combinations of coupling strength and Laplacian eigenvalues for transverse stability.
@@ -388,7 +387,7 @@ When the same isolated-system exponent is used in the numerator and denominator,
 For the $xz$ configuration, the estimated stability region is
 
 ```math
-r_1<r<r_2,
+r_1 \lt r \lt r_2,
 ```
 
 with
@@ -402,26 +401,19 @@ r_2\approx0.135827.
 The corresponding condition for a connected, undirected network is
 
 ```math
-r_1<\sigma\gamma_k<r_2,
-\qquad k=2,\ldots,N.
+r_1 \lt \sigma\gamma_k \lt r_2, \qquad k=2,\ldots,N.
 ```
 
 For a given network, the admissible coupling interval is therefore
 
 ```math
-\frac{r_1}{\gamma_2}
-<
-\sigma
-<
-\frac{r_2}{\gamma_N}.
+\frac{r_1}{\gamma_2} \lt \sigma \lt \frac{r_2}{\gamma_N}.
 ```
 
 Such an interval exists only if
 
 ```math
-\frac{\gamma_N}{\gamma_2}
-<
-\frac{r_2}{r_1}.
+\frac{\gamma_N}{\gamma_2} \lt \frac{r_2}{r_1}.
 ```
 
 Using the paired lower and upper threshold estimates from the five trajectories, the mean synchronizability ratio is
@@ -539,7 +531,7 @@ The Lyapunov trace identity provides an additional consistency check:
 =
 \sum_{j=1}^{3}\lambda_j(0)
 -
-r\mathrm{tr}(G_m).
+r\,\mathrm{tr}(G_m).
 ```
 
 This identity is evaluated numerically using the finite-time Lyapunov spectra obtained along the same reference trajectory.
