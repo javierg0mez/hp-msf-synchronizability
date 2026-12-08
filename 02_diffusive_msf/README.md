@@ -1,6 +1,6 @@
-# Diffusive Master Stability Functions of the Hastings–Powell system
+# Diffusive Master Stability Functions of the Hastings-Powell system
 
-This directory contains the numerical calculation of the seven diffusive Master Stability Functions (MSFs) of the Hastings–Powell (HP) system at the main working point $d_1=0.40$.
+This directory contains the numerical calculation of the seven diffusive Master Stability Functions (MSFs) of the Hastings-Powell (HP) system at the main working point $d_1=0.40$.
 
 The purpose of this stage is to examine how the transverse stability of the synchronous solution depends on which populations migrate between ecological patches.
 
@@ -49,7 +49,7 @@ For the diffusive coupling considered here,
 ```math
 \mathbf{h}_m(\mathbf{x})=D_m\mathbf{x},
 \qquad
-D_m=\operatorname{diag}(\chi_x,\chi_y,\chi_z),
+D_m=\mathrm{diag}(\chi_x,\chi_y,\chi_z),
 ```
 
 where each $\chi_\ell$ is equal to one if population $\ell$ migrates and zero otherwise.
@@ -58,13 +58,13 @@ Since the HP system contains three populations, seven non-empty migration config
 
 | Migration $m$ | Migrating populations | Coupling matrix $D_m$ |
 |---|---|---|
-| $x$ | Basal prey | $\operatorname{diag}(1,0,0)$ |
-| $y$ | Intermediate predator | $\operatorname{diag}(0,1,0)$ |
-| $z$ | Top predator | $\operatorname{diag}(0,0,1)$ |
-| $xy$ | Basal prey and intermediate predator | $\operatorname{diag}(1,1,0)$ |
-| $xz$ | Basal prey and top predator | $\operatorname{diag}(1,0,1)$ |
-| $yz$ | Intermediate and top predators | $\operatorname{diag}(0,1,1)$ |
-| $xyz$ | All three populations | $\operatorname{diag}(1,1,1)$ |
+| $x$ | Basal prey | $\mathrm{diag}(1,0,0)$ |
+| $y$ | Intermediate predator | $\mathrm{diag}(0,1,0)$ |
+| $z$ | Top predator | $\mathrm{diag}(0,0,1)$ |
+| $xy$ | Basal prey and intermediate predator | $\mathrm{diag}(1,1,0)$ |
+| $xz$ | Basal prey and top predator | $\mathrm{diag}(1,0,1)$ |
+| $yz$ | Intermediate and top predators | $\mathrm{diag}(0,1,1)$ |
+| $xyz$ | All three populations | $\mathrm{diag}(1,1,1)$ |
 
 The zero row sum of the Laplacian ensures the existence of the synchronous solution
 
@@ -136,13 +136,7 @@ r=\sigma\gamma_k,
 we obtain the variational equation used in the numerical calculations:
 
 ```math
-\boxed{
-\dot{\boldsymbol{\xi}}
-=
-\left[
-F(\mathbf{s}(t))-rG_m
-\right]\boldsymbol{\xi}
-}.
+\dot{\boldsymbol{\xi}} = \left[F(\mathbf{s}(t))-rG_m\right]\boldsymbol{\xi}.
 ```
 
 For each migration configuration, the MSF is defined as the largest Lyapunov exponent of this variational equation:
@@ -258,7 +252,7 @@ Within each numerical batch, all coupling values share the same reference HP tra
 
 The three transverse Lyapunov exponents are calculated through periodic QR orthonormalization of the tangent vectors.
 
-The averaging interval is divided into 400 non-overlapping blocks. Approximate 95% Student-$t$ confidence intervals are calculated using consecutive block groupings of 1, 2, and 4.
+In the main calculation, the averaging interval is divided into 400 non-overlapping blocks. Approximate 95% confidence intervals are calculated from Student's t-distribution for groups of 1, 2, and 4 consecutive blocks.
 
 For each exponent, the largest half-width obtained from these groupings is retained as a conservative temporal uncertainty estimate.
 
@@ -349,7 +343,7 @@ The following values correspond to the refined threshold estimates.
 
 The reported uncertainties are approximate 95% confidence half-widths.
 
-The uncertainties in $r_c$ are obtained from the five individual crossing estimates. The uncertainties in $\alpha_c$ also include the uncertainty of $\overline{\lambda}_1$, propagated through the first-order delta method with Welch–Satterthwaite effective degrees of freedom. Possible covariance between the two sets of calculations is neglected.
+The uncertainties in $r_c$ are obtained from the five individual crossing estimates. The uncertainties in $\alpha_c$ also include the uncertainty of $\overline{\lambda}_1$, propagated through the first-order delta method with Welch-Satterthwaite effective degrees of freedom. Possible covariance between the two sets of calculations is neglected.
 
 The complete results are available in [`hp_diffusive_msf_threshold_summary_d1_040.csv`](data/hp_diffusive_msf_threshold_summary_d1_040.csv).
 
@@ -446,7 +440,7 @@ The ratio is calculated separately for each trajectory before estimating its mea
 
 The behavior of the MSFs for large $r$ can be examined through the conditional variational equations associated with the non-migrating populations.
 
-Separating the migrating and non-migrating perturbation components gives
+Let $M$ and $R$ denote the migrating and non-migrating populations, respectively. Separating the corresponding perturbation components gives
 
 ```math
 \begin{pmatrix}
@@ -545,7 +539,7 @@ The Lyapunov trace identity provides an additional consistency check:
 =
 \sum_{j=1}^{3}\lambda_j(0)
 -
-r\operatorname{tr}(G_m).
+r\mathrm{tr}(G_m).
 ```
 
 This identity is evaluated numerically using the finite-time Lyapunov spectra obtained along the same reference trajectory.
